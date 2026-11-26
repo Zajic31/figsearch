@@ -50,7 +50,8 @@ int nacti_bitmapu(const char *nazev_souboru, Bitmapa *bmp){
   return 1;
   }
 
-  bmp->data = malloc(bmp->radek * bmp->sloupec *sizeof(int));
+  size_t velikost_matice = (size_t)bmp->radek * bmp->sloupec;
+  bmp->data = malloc(velikost_matice * sizeof(int));
   if(bmp->data == NULL){
   fclose(soubor);
   fprintf(stderr, "Nedostatek pameti\n");
