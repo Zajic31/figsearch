@@ -41,23 +41,23 @@ int nacti_bitmapu(const char *nazev_souboru, Bitmapa *bmp){
   FILE *soubor = fopen(nazev_souboru, "r");
   if(soubor == NULL){
   fprintf(stderr, "Soubor se nepodarilo otevrit\n");
-  return 0;
+  return 1;
   }
 
   if(fscanf(soubor", "%d %d", &bmp->radek, &bmp->sloupec) != 2 || bmp->radek <= 0 || bmp->sloupec <= 0){
    fclose(soubor);
   fprintf(stderr, "Neplatny rozmer matice\n");
-  return 0;
+  return 1;
   }
 
   bmp->data = malloc(bmp->radek * bmp->sloupec *sizeof(int));
   if(bmp->data == NULL){
   fclose(soubor);
   fprintf(stderr, "Nedostatek pameti\n");
-  return 0;
+  return 1;
 }
 
-  return 1;
+  return 0;
 }
 
 int main(){
