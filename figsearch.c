@@ -40,13 +40,11 @@ int validuj_argument(int argc, char *argv[]){
 int nacti_bitmapu(const char *nazev_souboru, Bitmapa *bmp){
   FILE *soubor = fopen(nazev_souboru, "r");
   if(soubor == NULL){
-  fprintf(stderr, "Invalid\n");
   return 1;
   }
 
-  if(fscanf(soubor", "%d %d", &bmp->radek, &bmp->sloupec) != 2 || bmp->radek <= 0 || bmp->sloupec <= 0){
+  if(fscanf(soubor, "%d %d", &bmp->radek, &bmp->sloupec) != 2 || bmp->radek <= 0 || bmp->sloupec <= 0){
    fclose(soubor);
-  fprintf(stderr, "Invalid\n");
   return 1;
   }
 
@@ -54,7 +52,6 @@ int nacti_bitmapu(const char *nazev_souboru, Bitmapa *bmp){
   bmp->data = malloc(velikost_matice * sizeof(int));
   if(bmp->data == NULL){
   fclose(soubor);
-  fprintf(stderr, "Invalid\n");
   return 1;
 }
 for (size_t i = 0; i < velikost_matice; i++) {
