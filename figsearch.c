@@ -104,6 +104,7 @@ void najdi_hline(const Bitmapa *bmp){
         aktualni_delka = 0;
       }
     }
+  }
 
     if(max_delka == 0){
       printf("Not found\n");
@@ -112,7 +113,6 @@ void najdi_hline(const Bitmapa *bmp){
       printf("%d %d %d %d\n", start.radek, start.sloupec, konec.radek, konec.sloupec);
     }
   }
-}
 
 
 int main(int argc, char *argv[]){
