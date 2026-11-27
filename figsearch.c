@@ -101,7 +101,7 @@ void najdi_hline(const Bitmapa *bmp){
         }
       }
       else{
-        aktulani_delka = 0;
+        aktualni_delka = 0;
       }
     }
 
@@ -130,6 +130,9 @@ int main(int argc, char *argv[]){
 
   if (strcmp(argv[1], "test") == 0) {
       printf("Valid\n");
+  }
+  else if (strcmp(argv[1], "hline") == 0) {
+    najdi_hline(&bmp);
   }
 
   free(bmp.data);
