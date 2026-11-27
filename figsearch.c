@@ -37,6 +37,7 @@ int validuj_argument(int argc, char *argv[]){
   return 1;
 }
 
+//nacteni a alokovace matice + kontrola spravnosti formatu
 int nacti_bitmapu(const char *nazev_souboru, Bitmapa *bmp){
   FILE *soubor = fopen(nazev_souboru, "r");
   if(soubor == NULL){
@@ -72,6 +73,47 @@ if (fscanf(soubor, " %c", &navic) == 1) {
 fclose(soubor);
   return 0;
 }
+
+void najdi_hline(const Bitmapa *bmp){
+  int max_delka = 0;
+  Bod start = {0, 0};
+  Bod konec = {0, 0};
+
+  for(int r = 0; r < bmp->radek; r++){
+    int aktualni_delka = 0;
+    Bod aktualni_start = {r, 0};
+
+    for(int c = 0; c < bmp->sloupec; c++){
+      int pixel = bmp->data[r * bmp->sloupec + c];
+
+      if(pixel == 1){
+        if(aktualni_delka == 0){
+          aktualni_start.radek = r;
+          aktualni_start.sloupec = c;
+        }
+        aktualni_delka++;
+
+        if(aktualni_delka > max_delka){
+          max_delka = aktualni_delka;
+          start = aktualni_start;
+          konec.radek = r;
+          konec.sloupec = c;
+        }
+      }
+      else{
+        aktulani_delka = 0;
+      }
+    }
+
+    if(max_delka == 0){
+      printf("Not found\n");
+    }
+    else{
+      printf("%d %d %d %d\n", start.radek, start.sloupec, konec.radek, konec.sloupec);
+    }
+  }
+}
+
 
 int main(int argc, char *argv[]){
   if(validuj_argument(argc, argv) != 0){
