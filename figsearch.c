@@ -114,6 +114,40 @@ void najdi_hline(const Bitmapa *bmp){
     }
   }
 
+void najdi_vline(const Bitmapa *bmp){
+  int max_delka = 0;
+  Bod start = {0, 0};
+  Bod konec = {0, 0};
+
+  for(int r = 0; r < bmp->radek; r++){
+    for(int c = 0; c < bmp->sloupec; c++){
+      if(bmp->data[r * bmp->sloupec + 1] == 1 && (r == 0 || bmp->data[(r - 1) * bmp->sloupec + c] == 0)){
+
+        int sup = r;
+        while(sup < bmp->radek && bmp->data[sup * bmp->sloupec + c] == 1){
+          sup++;
+        }
+        int delka = sup - r;
+
+        if(delka > max_delka){
+          max_delka = delka;
+          start.radek = r;
+          start.sloupec = c;
+          konec.radek = sup - 1;
+          konec.radek = c;
+        }
+      }
+    }
+  }
+
+  if(max_delka == 0){
+    printf("Not found\n");
+  }
+  else{
+    printf("%d %d %d %d\n", start.radek, start.sloupec, konec.radek, konec.sloupec);
+  }
+}
+
 
 int main(int argc, char *argv[]){
   if(validuj_argument(argc, argv) != 0){
@@ -128,11 +162,14 @@ int main(int argc, char *argv[]){
         return 1;
     }
 
-  if (strcmp(argv[1], "test") == 0) {
+  if(strcmp(argv[1], "test") == 0) {
       printf("Valid\n");
   }
-  else if (strcmp(argv[1], "hline") == 0) {
+  if(strcmp(argv[1], "hline") == 0) {
     najdi_hline(&bmp);
+  }
+  if(strcmp(argv[1], "vline") == 0){
+    najdi_vline(&bmp);
   }
 
   free(bmp.data);
