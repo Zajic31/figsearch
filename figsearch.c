@@ -121,7 +121,7 @@ void najdi_vline(const Bitmapa *bmp){
 
   for(int r = 0; r < bmp->radek; r++){
     for(int c = 0; c < bmp->sloupec; c++){
-      if(bmp->data[r * bmp->sloupec + 1] == 1 && (r == 0 || bmp->data[(r - 1) * bmp->sloupec + c] == 0)){
+      if(bmp->data[r * bmp->sloupec + c] == 1 && (r == 0 || bmp->data[(r - 1) * bmp->sloupec + c] == 0)){
 
         int sup = r;
         while(sup < bmp->radek && bmp->data[sup * bmp->sloupec + c] == 1){
@@ -134,7 +134,7 @@ void najdi_vline(const Bitmapa *bmp){
           start.radek = r;
           start.sloupec = c;
           konec.radek = sup - 1;
-          konec.radek = c;
+          konec.sloupec = c;
         }
       }
     }
