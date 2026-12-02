@@ -148,6 +148,70 @@ void najdi_vline(const Bitmapa *bmp){
   }
 }
 
+void najdi_ctverec(const Bitmapa *bmp){
+  int max_strana = 0;
+  Bod start = {0, 0};
+  Bod konec = {0, 0};
+
+  for(int r = 0; r < bmp->radek; r++){
+    if(bmp->radek - r <= max_strana) break;
+
+    for(int c = 0; c < bmp->sloupec; c++){
+      if(bmp->sloupec - c <= max_strana) break;
+      if(bmp->data[r * bmp->sloupec + c] == 0) continue;
+
+      int vpravo = 0;
+      while(c + vpravo < bmp->sloupec && bmp->data[r * bmp->sloupec + (c + vpravo)] == 1){
+        vpravo++;
+      }
+      int dolu = 0;
+      while(c + dolu < bmp->sloupec && bmp->data[r * bmp->sloupec + (c + dolu)] == 1){
+        dolu++;
+      }
+
+      int max_mozna = (vpravo < dolu) ? vpravo : dolu;
+
+      for(int len = max_mozna; len > max_strana; len--){
+        int r2 = r + len - 1;
+        int c2 = c + len - 1;
+        int je_platny = 1;
+
+        for(int j = c; j <= c2; j++){
+          if(bmp->data[r * bmp->sloupec + j] == 0 || bmp->data[r2 * bmp->sloupec + j] == 0){
+            je_platny = 0;
+            break;
+          }
+        }
+
+        if(je_platny == 1){
+          for(int i = r; i <= r2; i++){
+            if(bmp->data[i * bmp->sloupec + c] == 0 || bmp->data[i * bmp->sloupec + c2] == 0){
+              je_platny = 0;
+              break;
+            }
+          }
+        }
+
+        if(je_platny == 1){
+          max_strana = len;
+          start.radek = r;
+          start.sloupec = c;
+          konec.radek = r2;
+          konec.sloupec = c2;
+          break;
+        }
+      }
+    }
+  }
+
+  if(max_strana == 0){
+    printf("Not found\n");
+  }
+  else{
+    printf("%d %d %d %d\n", start.radek, start.sloupec, konec.radek, konec.sloupec);
+  }
+}
+
 
 int main(int argc, char *argv[]){
   if(validuj_argument(argc, argv) != 0){
@@ -157,22 +221,24 @@ int main(int argc, char *argv[]){
   if(argc == 2) return 0;
  
   Bitmapa bmp = {0,0,NULL};
-  if (nacti_bitmapu(argv[2], &bmp) != 0) {
+  if (nacti_bitmapu(argv[2], &bmp) != 0){
         fprintf(stderr, "Invalid\n");
         return 1;
     }
 
-  if(strcmp(argv[1], "test") == 0) {
+  if(strcmp(argv[1], "test") == 0){
       printf("Valid\n");
   }
-  if(strcmp(argv[1], "hline") == 0) {
+  if(strcmp(argv[1], "hline") == 0){
     najdi_hline(&bmp);
   }
   if(strcmp(argv[1], "vline") == 0){
     najdi_vline(&bmp);
   }
+  if(strcmp(argv[1], "square") == 0){
+    najdi_ctverec(&bmp);
+  }
 
   free(bmp.data);
-
   return 0;
 }
